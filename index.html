@@ -9,11 +9,20 @@
 <style>
 :root{--green:#587568;--green2:#789486;--pale:#e9f0eb;--pale2:#f3f6f2;--ink:#25352e;--muted:#718078;--line:#e2e9e3;--cream:#fbfcf9;--white:#fff;--sand:#f3efe5;--shadow:0 8px 24px rgba(45,70,57,.07)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.55}button,a{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:0 auto;padding:0 16px 104px}.hero{padding:24px 0 14px}.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--green);font-weight:800}.hero h1{font-size:29px;line-height:1.2;margin:7px 0 6px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);font-size:14px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{background:var(--pale);color:var(--green);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
-.flight-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}.flight{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow)}.flight small{color:var(--muted);font-size:11px;font-weight:700}.flight b{display:block;font-size:15px;margin:4px 0}.flight strong{font-size:21px;color:var(--green);letter-spacing:-.03em}.flight span{display:block;font-size:12px;color:var(--muted)}
+
+/* 상단 가는편/오는편 카드 클릭 인터랙션 */
+.flight-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
+.flight{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow);text-align:left;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background-color .16s ease;-webkit-tap-highlight-color:transparent}
+.flight:active{transform:scale(.985);border-color:#bfd0c3;background:var(--pale2)}
+.flight small{color:var(--muted);font-size:11px;font-weight:700}
+.flight b{display:block;font-size:15px;margin:4px 0}
+.flight strong{font-size:21px;color:var(--green);letter-spacing:-.03em}
+.flight span{display:block;font-size:12px;color:var(--muted)}
+
 .section-head{display:flex;justify-content:space-between;align-items:end;margin:23px 0 11px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.03em}.section-head p{font-size:12px;color:var(--muted);margin:0}
 .poster-shell{position:relative}.poster{border-radius:22px;overflow:hidden;background:linear-gradient(140deg,#e8f0e9,#f5f4eb);min-height:218px;padding:19px;position:relative;box-shadow:var(--shadow);border:1px solid #e1e9e2}.poster:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-45px;top:-48px;background:rgba(255,255,255,.46)}.poster-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center}.poster-day{font-size:12px;font-weight:900;color:var(--green);letter-spacing:.12em}.poster-date{font-size:13px;color:var(--muted);font-weight:700}.poster h3{position:relative;z-index:1;font-size:25px;line-height:1.25;letter-spacing:-.04em;margin:19px 0 7px;max-width:85%}.poster-desc{position:relative;z-index:1;color:#607267;font-size:14px;margin:0;max-width:80%}.poster-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}.poster-chip{font-size:12px;border:1px solid rgba(88,117,104,.18);background:rgba(255,255,255,.65);padding:5px 9px;border-radius:999px;color:#52695d}
 
-/* 수정사항 ④: 홈 화면 일정 카드 하단 3열 CSS Grid 중앙 정렬 */
+/* 홈 화면 일정 카드 하단 3열 CSS Grid 중앙 정렬 */
 .poster-actions{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:11px}
 .dots{display:flex;gap:6px;justify-self:start;align-items:center}
 .dot{width:7px;height:7px;border-radius:20px;background:#d4dfd6}
@@ -23,12 +32,14 @@
 .poster-open{border:0;background:var(--green);color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:800;justify-self:end;white-space:nowrap}
 
 .navtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;position:sticky;top:0;z-index:20;padding:10px 0;background:rgba(251,252,249,.94);backdrop-filter:blur(12px)}.navtabs button{border:1px solid var(--line);border-radius:12px;padding:10px 4px;background:#fff;color:var(--muted);font-size:12px;font-weight:800}.navtabs button.active{background:var(--green);border-color:var(--green);color:#fff}
-.panel{display:none}.panel.active{display:block}.day-switch{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.day-switch button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:800}.day-switch button.active{background:var(--pale);border-color:#cddbd0;color:var(--green)}
+.panel{display:none}.panel.active{display:block}
+.day-switch{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.day-switch button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:800}.day-switch button.active{background:var(--pale);border-color:#cddbd0;color:var(--green)}
 .day-banner{background:var(--pale2);border:1px solid var(--line);padding:16px;border-radius:17px;margin:5px 0 14px}.day-banner h2{margin:0;font-size:21px;letter-spacing:-.04em}.day-banner p{margin:4px 0 0;color:var(--muted);font-size:13px}
-.timeline{position:relative;margin:12px 0 0 6px;padding-left:20px;border-left:2px solid #dce7df}.event{position:relative;padding:0 0 19px 9px}.event:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--green2);left:-26px;top:6px;border:3px solid var(--cream);box-shadow:0 0 0 1px #cbd9cf}.event time{font-size:12px;color:var(--green);font-weight:900;letter-spacing:.02em}.event h3{font-size:16px;margin:2px 0 3px;letter-spacing:-.02em}.event p{font-size:13px;color:var(--muted);margin:0 0 7px}.event .sub{font-size:12px;color:#58695f;background:#f1f5f1;padding:9px 11px;border-radius:10px;margin-top:7px}.place-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.mini-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #dce6de;background:#fff;color:var(--green);padding:8px 11px;border-radius:10px;font-size:12px;font-weight:800}.mini-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.timeline{position:relative;margin:12px 0 0 6px;padding-left:20px;border-left:2px solid #dce7df}.event{position:relative;padding:0 0 19px 9px}.event:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--green2);left:-26px;top:6px;border:3px solid var(--cream);box-shadow:0 0 0 1px #cbd9cf}.event time{font-size:12px;color:var(--green);font-weight:900;letter-spacing:.02em}.event h3{font-size:16px;margin:2px 0 3px;letter-spacing:-.02em}.event p{font-size:13px;color:var(--muted);margin:0 0 7px}.event .sub{font-size:12px;color:#58695f;background:#f1f5f1;padding:9px 11px;border-radius:10px;margin-top:7px}
+.place-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.mini-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #dce6de;background:#fff;color:var(--green);padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800}.mini-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
 .note{background:#fff8e9;border:1px solid #f0e5c9;border-radius:13px;padding:12px 13px;color:#756343;font-size:13px;margin:12px 0}
 
-/* 수정사항 ⑤: 홈 화면 핵심 정보 카드 2열 x 2행 고정 */
+/* 홈 화면 핵심 정보 카드 2열 x 2행 */
 .info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .info-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow);min-width:0}
 .info-card .ico{font-size:19px;line-height:1}
@@ -36,10 +47,12 @@
 .info-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.45;word-break:keep-all}
 .info-card strong{color:var(--green);font-weight:800}
 
-/* 수정사항 ②: SVG 동선 지도 컨테이너 및 하단 목록 스타일 */
-#map{border-radius:18px;border:1px solid var(--line);overflow:hidden;background:var(--pale2);box-shadow:var(--shadow)}
+/* 인스타툰 스타일 제주 일러스트 동선 지도 및 날짜 탭(일정 탭과 동일 색상) */
+#map{border-radius:18px;border:1px solid var(--line);overflow:hidden;background:#e3eff0;box-shadow:var(--shadow)}
 .route-svg{width:100%;height:auto;display:block}
-.map-tools{display:flex;gap:7px;overflow:auto;padding:10px 0}.map-tools button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;font-weight:800}.map-tools button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.map-tools{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}
+.map-tools button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:800}
+.map-tools button.active{background:var(--pale);border-color:#cddbd0;color:var(--green)}
 .map-list{display:grid;gap:10px;margin-top:12px}
 .map-place{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:var(--shadow)}
 .map-place-head{display:flex;align-items:center;gap:10px}
@@ -49,12 +62,15 @@
 .map-place-info small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
 .map-place .place-actions{margin-top:10px;padding-left:38px}
 
-.guide-section{margin:16px 0}.guide-section h3{font-size:16px;margin:0 0 9px}.guide-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}.guide-card h4{font-size:15px;margin:0 0 9px}.kv{display:grid;grid-template-columns:92px 1fr;gap:7px;font-size:13px;padding:6px 0;border-bottom:1px solid #f0f3f0}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}.kv b{font-weight:700}
+.guide-section{margin:16px 0}.guide-section h3{font-size:16px;margin:0 0 9px}
+.guide-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px;transition:background-color .45s ease,border-color .45s ease,box-shadow .45s ease}
+.guide-card.highlight{background:#eef5f0;border-color:#587568;box-shadow:0 0 0 3px rgba(88,117,104,.22)}
+.guide-card h4{font-size:15px;margin:0 0 9px}.kv{display:grid;grid-template-columns:92px 1fr;gap:7px;font-size:13px;padding:6px 0;border-bottom:1px solid #f0f3f0}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}.kv b{font-weight:700}
 
-/* 수정사항 ③: 추가 안내 화면의 시간 강조 박스 글씨 크기 및 여백 조정 */
+/* 추가 안내 화면의 시간 강조 박스 */
 .big-time{background:var(--pale);color:var(--green);font-size:14px;line-height:1.4;font-weight:800;border-radius:10px;padding:8px 11px;display:inline-block;margin-bottom:8px;word-break:keep-all}
 
-/* 수정사항 ①: 하단 메뉴 SVG 아이콘 스타일 */
+/* 하단 메뉴 SVG 아이콘 */
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.95);border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;backdrop-filter:blur(12px)}.bottom-inner{width:100%;max-width:720px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bottom-inner button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.bottom-inner button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}.bottom-inner button.active{color:var(--green);font-weight:900}
 
 .footer{text-align:center;color:#93a097;font-size:11px;padding:24px 0 4px}
@@ -92,8 +108,12 @@
  <p>편안하게 즐기는 겨울 제주 여행</p>
 </header>
 <div class="flight-strip">
- <div class="flight"><small>가는 편 · 12.26 토</small><b>진에어 LJ7483</b><strong>10:40 → 11:50</strong><br><span>청주 CJJ → 제주 CJU</span></div>
- <div class="flight"><small>오는 편 · 12.29 화</small><b>진에어 LJ7486</b><strong>14:05 → 15:15</strong><br><span>제주 CJU → 청주 CJJ</span></div>
+ <button type="button" class="flight" onclick="focusFlight('flightOutbound')" aria-label="가는 편 상세 안내 보기">
+  <small>가는 편 · 12.26 토</small><b>진에어 LJ7483</b><strong>10:40 → 11:50</strong><span>청주 CJJ → 제주 CJU</span>
+ </button>
+ <button type="button" class="flight" onclick="focusFlight('flightInbound')" aria-label="오는 편 상세 안내 보기">
+  <small>오는 편 · 12.29 화</small><b>진에어 LJ7486</b><strong>14:05 → 15:15</strong><span>제주 CJU → 청주 CJJ</span>
+ </button>
 </div>
 <div class="section-head"><h2>여행 일정 한눈에 보기</h2><p>날짜 카드를 눌러 상세 일정 확인</p></div>
 <div class="poster-shell">
@@ -156,11 +176,11 @@
  <div class="section-head"><h2>추가 안내사항</h2><p>항공 · 렌터카 · 숙소 · 준비물</p></div>
  <div class="guide-section">
   <h3>✈️ 항공편</h3>
-  <div class="guide-card">
+  <div class="guide-card" id="flightOutbound">
    <h4>가는 편 · 12월 26일(토)</h4><div class="big-time">10:40 청주 출발 → 11:50 제주 도착</div>
    <div class="kv"><span>항공사 / 편명</span><b>진에어 LJ7483</b></div><div class="kv"><span>좌석</span><b>아빠 33B · 엄마 33A</b></div>
   </div>
-  <div class="guide-card">
+  <div class="guide-card" id="flightInbound">
    <h4>오는 편 · 12월 29일(화)</h4><div class="big-time">14:05 제주 출발 → 15:15 청주 도착</div>
    <div class="kv"><span>항공사 / 편명</span><b>진에어 LJ7486</b></div><div class="kv"><span>좌석</span><b>엄마 33E · 아빠 33F</b></div>
   </div>
@@ -209,7 +229,6 @@
    <label class="kv"><span><input type="checkbox"> 식사</span><b>식당 영업일·라스트오더·메뉴 재확인</b></label>
   </div>
  </div>
- <div class="note">예약확인번호·개인 연락처는 공개 웹페이지에 넣지 않았어요. 필요한 정보는 부모님께 별도로 전달해 주세요.</div>
 </section>
 <div class="footer">JEJU FAMILY TRIP · 2026 WINTER<br>안전하고 편안한 제주 여행 되세요 🌿</div>
 </div>
@@ -306,7 +325,7 @@ const days=[
  ["14:05~15:15","제주 → 청주","진에어 LJ7486 · 제주 출발 14:05, 청주 도착 15:15"]
  ]}
 ];
-const $=s=>document.querySelector(s);let currentDay=0,currentPanel="home";
+const $=s=>document.querySelector(s);let currentDay=0,currentPanel="home",highlightTimer=null;
 function setDay(i){
   currentDay=(i+4)%4;
   const d=days[currentDay];
@@ -323,168 +342,214 @@ function setDay(i){
   if(currentPanel==="mapPanel") renderMap();
 }
 function renderDaySwitch(){$("#daySwitch").innerHTML=days.map((d,i)=>`<button class="${i===currentDay?"active":""}" onclick="setDay(${i})">${d.short}</button>`).join("");}
-function navButtons(id){const p=places[id];const enc=encodeURIComponent(p.name);const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);const tmap=ios?`tmap://route?rGoName=${enc}&rGoX=${p.lng}&rGoY=${p.lat}`:`tmap://route?goalname=${enc}&goalx=${p.lng}&goaly=${p.lat}`;const kakao=`kakaomap://route?ep=${p.lat},${p.lng}&by=car`;const naver=`nmap://route/car?dlat=${p.lat}&dlng=${p.lng}&dname=${enc}&appname=jeju-family-trip`;const naverSearch=`https://map.naver.com/p/search/${enc}`;return `<div class="place-actions"><a class="mini-btn primary" href="${tmap}">티맵 길찾기</a><a class="mini-btn" href="${kakao}" onclick="event.preventDefault();openKakaoRoute(${p.lat},${p.lng},'${enc}');">카카오맵</a><a class="mini-btn" href="${naver}">네이버 지도</a><a class="mini-btn" href="${naverSearch}" target="_blank" rel="noopener">장소 검색</a></div>`;}
-function openKakaoRoute(lat,lng,name){const fallback=`kakaomap://open?page=routeSearch`;if(!navigator.geolocation){window.location.href=fallback;return;}navigator.geolocation.getCurrentPosition(pos=>{const sp=`${pos.coords.latitude},${pos.coords.longitude}`;window.location.href=`kakaomap://route?sp=${sp}&ep=${lat},${lng}&by=car`;},()=>{window.location.href=fallback;},{enableHighAccuracy:true,timeout:8000,maximumAge:60000});}
+
+/* 길찾기 버튼 3종: 티맵(내비), 카카오내비(내비), 네이버 지도(장소 검색 앱 우선 -> 미설치시 웹 폴백) */
+function navButtons(id){
+  const p=places[id];
+  const enc=encodeURIComponent(p.name);
+  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const tmap=ios?`tmap://route?rGoName=${enc}&rGoX=${p.lng}&rGoY=${p.lat}`:`tmap://route?goalname=${enc}&goalx=${p.lng}&goaly=${p.lat}`;
+  const kakao=`kakaomap://route?ep=${p.lat},${p.lng}&by=car`;
+  const naverWeb=`https://map.naver.com/p/search/${enc}`;
+  return `<div class="place-actions">
+    <a class="mini-btn primary" href="${tmap}">티맵</a>
+    <a class="mini-btn" href="${kakao}" onclick="event.preventDefault();openKakaoNavi(${p.lat},${p.lng},'${enc}');">카카오내비</a>
+    <a class="mini-btn" href="${naverWeb}" onclick="event.preventDefault();openNaverPlace('${enc}');">네이버 지도</a>
+  </div>`;
+}
+
+function openKakaoNavi(lat,lng,name){
+  const fallback=`kakaomap://route?ep=${lat},${lng}&by=car`;
+  if(!navigator.geolocation){window.location.href=fallback;return;}
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const sp=`${pos.coords.latitude},${pos.coords.longitude}`;
+    window.location.href=`kakaomap://route?sp=${sp}&ep=${lat},${lng}&by=car`;
+  },()=>{window.location.href=fallback;},{enableHighAccuracy:true,timeout:5000,maximumAge:60000});
+}
+
+function openNaverPlace(encName){
+  const appUrl=`nmap://search?query=${encName}&appname=jeju-family-trip`;
+  const webUrl=`https://map.naver.com/p/search/${encName}`;
+  const start=Date.now();
+  let hidden=false;
+  const onVis=()=>{if(document.hidden)hidden=true;};
+  document.addEventListener("visibilitychange",onVis,{once:true});
+  window.location.href=appUrl;
+  setTimeout(()=>{
+    document.removeEventListener("visibilitychange",onVis);
+    if(!hidden && Date.now()-start<2200){
+      window.location.href=webUrl;
+    }
+  },1200);
+}
+
 function renderDay(){const d=days[currentDay];$("#dayContent").innerHTML=`<div class="day-banner"><h2>${d.date}</h2><p>${d.title}</p></div><div class="timeline">${d.events.map((e,i)=>{const id=d.route.find(x=>places[x]?.name===e[1])||d.route.find(x=>e[1].includes(places[x]?.name));return `<article class="event"><time>${e[0]}</time><h3>${e[1]}</h3><p>${e[2]||""}</p>${id?navButtons(id):""}</article>`}).join("")}</div>${currentDay===1?'<div class="note">한라산은 당일 기상·적설·탐방 통제와 주차 상황이 우선입니다. 영실 입산 통제시각 12:00, 윗세오름 하산 통제시각 15:00을 확인하고 무리하지 마세요.</div>':""}${currentDay===3?'<div class="note">렌터카 반납 예약은 12:00까지입니다. 카페 체류시간을 줄여서라도 반납 시각을 지켜 주세요. 반납 후 공항 셔틀 이동시간도 필요합니다.</div>':""}`;}
-function showPanel(id){currentPanel=id;document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-panel]").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));if(id==="mapPanel")renderMap();if(id==="schedule")renderDay();window.scrollTo({top:document.querySelector(".navtabs").offsetTop-4,behavior:"smooth"});}
+function showPanel(id,skipScroll){currentPanel=id;document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-panel]").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));if(id==="mapPanel")renderMap();if(id==="schedule")renderDay();if(!skipScroll)window.scrollTo({top:document.querySelector(".navtabs").offsetTop-4,behavior:"smooth"});}
+
+/* 상단 가는편/오는편 클릭 시 추가 안내 탭 이동 및 해당 항목 하이라이트 */
+function focusFlight(cardId){
+  showPanel("guide",true);
+  const el=document.getElementById(cardId);
+  if(!el)return;
+  document.querySelectorAll(".guide-card.highlight").forEach(c=>c.classList.remove("highlight"));
+  clearTimeout(highlightTimer);
+  requestAnimationFrame(()=>{
+    const top=el.getBoundingClientRect().top+window.pageYOffset-72;
+    window.scrollTo({top,behavior:"smooth"});
+    el.classList.add("highlight");
+    highlightTimer=setTimeout(()=>el.classList.remove("highlight"),1800);
+  });
+}
+
 document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
 $("#prev").onclick=()=>setDay(currentDay-1);$("#next").onclick=()=>setDay(currentDay+1);$("#openDay").onclick=()=>showPanel("schedule");let startX = 0; let startY = 0; let swipeHappened = false;  const poster = $("#poster");  poster.addEventListener("pointerdown", e => {   startX = e.clientX;   startY = e.clientY;   swipeHappened = false; });  poster.addEventListener("pointerup", e => {   const dx = e.clientX - startX;   const dy = e.clientY - startY;    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {     swipeHappened = true;     setDay(currentDay + (dx < 0 ? 1 : -1));   } });  poster.addEventListener("click", e => {   if (swipeHappened) {     e.preventDefault();     e.stopImmediatePropagation();     swipeHappened = false;   } }, true);  poster.onclick = () => showPanel("schedule");
 function getInitialDay(){const now=new Date();const start=new Date("2026-12-26T00:00:00+09:00"),end=new Date("2026-12-29T23:59:59+09:00");if(now<start)return 0;if(now>end)return 0;return Math.floor((new Date(now.toLocaleString("en-US",{timeZone:"Asia/Seoul"}))-new Date("2026-12-26T00:00:00"))/86400000);}
 
-function shortPlaceName(name){
- const mapNames={
-  "제주국제공항":"제주공항",
-  "국군복지단 서귀포 호텔":"서귀포 호텔",
-  "휘닉스 아일랜드 제주":"휘닉스 아일랜드",
-  "오설록 티뮤지엄":"오설록",
-  "대포 주상절리대":"주상절리대",
-  "바당길 서귀포점":"바당길",
-  "큰엉해안경승지":"큰엉해안",
-  "머문 베이커리카페":"머문 카페"
- };
- return mapNames[name] || name;
+/* 부드러운 폐곡선(Catmull-Rom -> Cubic Bezier) SVG 경로 생성 */
+function smoothClosedPath(pts){
+ const n=pts.length;
+ let d="";
+ for(let i=0;i<n;i++){
+  const p0=pts[(i-1+n)%n];
+  const p1=pts[i];
+  const p2=pts[(i+1)%n];
+  const p3=pts[(i+2)%n];
+  const c1x=p1.x+(p2.x-p0.x)/6, c1y=p1.y+(p2.y-p0.y)/6;
+  const c2x=p2.x-(p3.x-p1.x)/6, c2y=p2.y-(p3.y-p1.y)/6;
+  if(i===0) d+=`M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} `;
+  d+=`C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)} `;
+ }
+ return d+"Z";
 }
 
+/* 인스타툰 느낌 제주 일러스트 동선 SVG (텍스트 없음, 번호 핀 색상 통일, 귤 제거) */
 function buildRouteSvg(routeIds){
  const W=680, H=400;
- const padX=88, padTop=64, padBottom=68;
- const pts=routeIds.map((id,idx)=>({
-  id,
-  idx:idx+1,
-  name:places[id].name,
-  shortName:shortPlaceName(places[id].name),
-  lat:places[id].lat,
-  lng:places[id].lng
- }));
+ const geo={minLng:126.13, maxLng:127.02, minLat:33.17, maxLat:33.60};
+ const mapBox={x:52, y:36, w:W-104, h:H-72};
 
- const lats=pts.map(p=>p.lat), lngs=pts.map(p=>p.lng);
- const minLat=Math.min(...lats), maxLat=Math.max(...lats);
- const minLng=Math.min(...lngs), maxLng=Math.max(...lngs);
- const spanLng=Math.max(maxLng-minLng, 0.01);
- const spanLat=Math.max(maxLat-minLat, 0.01);
- const cosLat=Math.cos(((minLat+maxLat)/2)*Math.PI/180);
+ const project=(lat,lng)=>({
+  x: mapBox.x + ((lng - geo.minLng) / (geo.maxLng - geo.minLng)) * mapBox.w,
+  y: mapBox.y + ((geo.maxLat - lat) / (geo.maxLat - geo.minLat)) * mapBox.h
+ });
 
- const availW=W-padX*2;
- const availH=H-padTop-padBottom;
- const scale=Math.min(availW/(spanLng*cosLat), availH/spanLat);
- const contentW=spanLng*cosLat*scale;
- const contentH=spanLat*scale;
- const offsetX=padX+(availW-contentW)/2;
- const offsetY=padTop+(availH-contentH)/2;
+ const jejuCoastGeo=[
+  [33.516,126.526],[33.535,126.648],[33.562,126.768],[33.532,126.872],[33.485,126.924],
+  [33.455,126.944],[33.425,126.930],[33.385,126.898],[33.322,126.842],[33.282,126.778],
+  [33.268,126.698],[33.252,126.618],[33.240,126.552],[33.236,126.485],[33.237,126.415],
+  [33.241,126.345],[33.215,126.262],[33.220,126.218],[33.262,126.174],[33.314,126.172],
+  [33.368,126.212],[33.418,126.268],[33.466,126.338],[33.498,126.422],[33.512,126.488]
+ ];
+ const coastPts=jejuCoastGeo.map(([la,ln])=>project(la,ln));
+ const islandD=smoothClosedPath(coastPts);
 
- const rawCoords=pts.map(p=>({
-  x:offsetX+(p.lng-minLng)*cosLat*scale,
-  y:offsetY+(maxLat-p.lat)*scale
- }));
+ const udoP=project(33.505,126.958);
+ const hallasanP=project(33.3617,126.5292);
 
- // 동일 장소 재방문 및 근접 좌표 마커 시인성 확보를 위한 미세 오프셋
- const adjusted=[];
+ // 인접 핀 및 동일 장소 재방문 핀 겹침 방지 보정
+ const adjusted=routeIds.map(id=>project(places[id].lat, places[id].lng));
  const visitCount={};
- for(let i=0;i<pts.length;i++){
-  const id=pts[i].id;
-  const count=visitCount[id]||0;
-  visitCount[id]=count+1;
-  let {x,y}=rawCoords[i];
-
-  if(count>0){
-   const angle=(count-1)*0.95 - 0.65;
-   x+=Math.cos(angle)*24;
-   y+=Math.sin(angle)*24;
-  }else{
-   for(let j=0;j<i;j++){
-    const dx=x-adjusted[j].x, dy=y-adjusted[j].y;
+ for(let i=0;i<routeIds.length;i++){
+  const id=routeIds[i];
+  const cnt=visitCount[id]||0;
+  visitCount[id]=cnt+1;
+  if(cnt>0){
+   const ang=(cnt-1)*1.3 - 0.65;
+   adjusted[i].x+=Math.cos(ang)*36;
+   adjusted[i].y+=Math.sin(ang)*36;
+  }
+ }
+ for(let iter=0;iter<14;iter++){
+  for(let i=0;i<adjusted.length;i++){
+   for(let j=i+1;j<adjusted.length;j++){
+    const dx=adjusted[j].x-adjusted[i].x;
+    const dy=adjusted[j].y-adjusted[i].y;
     const dist=Math.hypot(dx,dy);
-    if(dist<28){
-     const pushAngle=(i%2===0?-0.75:0.75);
-     x+=Math.cos(pushAngle)*(30-dist);
-     y+=Math.sin(pushAngle)*(30-dist);
+    const minDist=38;
+    if(dist<minDist){
+     const ang=dist<0.1 ? (j*0.9) : Math.atan2(dy,dx);
+     const push=(minDist-dist)*0.55;
+     adjusted[i].x-=Math.cos(ang)*push;
+     adjusted[i].y-=Math.sin(ang)*push;
+     adjusted[j].x+=Math.cos(ang)*push;
+     adjusted[j].y+=Math.sin(ang)*push;
     }
    }
   }
-  x=Math.max(54, Math.min(W-54, x));
-  y=Math.max(46, Math.min(H-48, y));
-  adjusted.push({x,y});
+  for(let i=0;i<adjusted.length;i++){
+   adjusted[i].x=Math.max(64, Math.min(W-64, adjusted[i].x));
+   adjusted[i].y=Math.max(48, Math.min(H-44, adjusted[i].y));
+  }
  }
 
- // 이동 경로 선분 및 중간 방향 화살표 생성
- let segmentsSvg="";
+ // 부드러운 곡선 점선 동선
+ let routesSvg="";
  for(let i=0;i<adjusted.length-1;i++){
   const a=adjusted[i], b=adjusted[i+1];
   const dx=b.x-a.x, dy=b.y-a.y;
-  const len=Math.hypot(dx,dy);
-  if(len<1) continue;
+  const dist=Math.hypot(dx,dy);
+  if(dist<1) continue;
   const mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
-  const deg=Math.atan2(dy,dx)*180/Math.PI;
-
-  segmentsSvg+=`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="#587568" stroke-width="3" stroke-linecap="round" stroke-opacity="0.72"/>`;
-  if(len>38){
-   segmentsSvg+=`<g transform="translate(${mx.toFixed(1)},${my.toFixed(1)}) rotate(${deg.toFixed(1)})"><polygon points="6,0 -4,-4.5 -4,4.5" fill="#587568" opacity="0.88"/></g>`;
-  }
+  const nx=-dy/dist, ny=dx/dist;
+  const curve=Math.min(14, dist*0.08)*(i%2===0?1:-1);
+  const cx=mx+nx*curve, cy=my+ny*curve;
+  const qPath=`M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+  routesSvg+=`
+   <path d="${qPath}" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-opacity="0.9"/>
+   <path d="${qPath}" fill="none" stroke="#5b7367" stroke-width="3.2" stroke-dasharray="7 6" stroke-linecap="round"/>
+  `;
  }
 
- // 장소 원형 마커 및 라벨 배치
- const placedBoxes=[];
- let nodesSvg="";
- for(let i=0;i<pts.length;i++){
-  const p=pts[i];
+ // 번호 원형 핀 (전부 동일한 녹색 #587568, 장소명 라벨 없음)
+ let pinsSvg="";
+ for(let i=0;i<adjusted.length;i++){
   const {x,y}=adjusted[i];
-  const isFirst=i===0, isLast=i===pts.length-1;
-  const labelText=p.shortName;
-  const boxW=labelText.length*11.5+16;
-  const boxH=22;
-
-  const candidates=[
-   {dx:0, dy:29},
-   {dx:0, dy:-29},
-   {dx:boxW/2+19, dy:0},
-   {dx:-(boxW/2+19), dy:0},
-   {dx:boxW/2+14, dy:22},
-   {dx:-(boxW/2+14), dy:-22}
-  ];
-
-  let best=candidates[0];
-  for(const cand of candidates){
-   const lx=Math.max(boxW/2+8, Math.min(W-boxW/2-8, x+cand.dx));
-   const ly=Math.max(boxH/2+8, Math.min(H-boxH/2-8, y+cand.dy));
-   const rect={l:lx-boxW/2, r:lx+boxW/2, t:ly-boxH/2, b:ly+boxH/2};
-
-   const hitMarker=adjusted.some((m,mi)=>mi!==i && Math.hypot(m.x-lx, m.y-ly)<26);
-   const hitBox=placedBoxes.some(b=>!(rect.r<b.l || rect.l>b.r || rect.b<b.t || rect.t>b.b));
-   if(!hitMarker && !hitBox){
-    best={dx:lx-x, dy:ly-y};
-    break;
-   }
-  }
-
-  const lx=Math.max(boxW/2+8, Math.min(W-boxW/2-8, x+best.dx));
-  const ly=Math.max(boxH/2+8, Math.min(H-boxH/2-8, y+best.dy));
-  placedBoxes.push({l:lx-boxW/2-2, r:lx+boxW/2+2, t:ly-boxH/2-2, b:ly+boxH/2+2});
-
-  const fill=isFirst||isLast ? "#3f5b4e" : "#587568";
-  nodesSvg+=`
+  pinsSvg+=`
    <g>
-    <rect x="${(lx-boxW/2).toFixed(1)}" y="${(ly-boxH/2).toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="11" fill="#ffffff" fill-opacity="0.93" stroke="#d5e1d8" stroke-width="1"/>
-    <text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#25352e">${labelText}</text>
-    <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="${fill}" stroke="#ffffff" stroke-width="2.5"/>
-    <text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">${p.idx}</text>
+    <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15.5" fill="#587568" stroke="#ffffff" stroke-width="3.4"/>
+    <text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">${i+1}</text>
    </g>
   `;
  }
 
  return `
-  <svg class="route-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="DAY ${currentDay+1} 방문 순서 동선 그림">
-   <defs>
-    <linearGradient id="jejuBg" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0%" stop-color="#edf4ee"/>
-     <stop offset="100%" stop-color="#f7f5ec"/>
-    </linearGradient>
-   </defs>
-   <rect width="${W}" height="${H}" fill="url(#jejuBg)"/>
-   <ellipse cx="340" cy="205" rx="295" ry="152" fill="#ffffff" fill-opacity="0.48" stroke="#dce7df" stroke-width="1.5" stroke-dasharray="5 5"/>
-   <text x="20" y="26" font-size="12" font-weight="900" fill="#587568" letter-spacing="0.06em">DAY 0${currentDay+1} · 총 ${pts.length}개 구간 이동 동선</text>
-   <text x="${W-20}" y="26" text-anchor="end" font-size="11" font-weight="700" fill="#718078">출발 1 → 도착 ${pts.length}</text>
-   ${segmentsSvg}
-   ${nodesSvg}
+  <svg class="route-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="DAY ${currentDay+1} 제주 일러스트 이동 동선">
+   <!-- 파스텔 하늘·바다 배경 -->
+   <rect width="${W}" height="${H}" fill="#e3eff0"/>
+
+   <!-- 인스타툰 구름 포인트 -->
+   <g fill="#ffffff" opacity="0.76">
+    <ellipse cx="98" cy="62" rx="23" ry="10"/><circle cx="88" cy="57" r="11"/><circle cx="104" cy="55" r="13"/>
+    <ellipse cx="575" cy="68" rx="19" ry="8.5"/><circle cx="566" cy="64" r="9.5"/><circle cx="580" cy="62" r="11"/>
+   </g>
+
+   <!-- 귀여운 물결 곡선 -->
+   <g fill="none" stroke="#b8d0d2" stroke-width="2.2" stroke-linecap="round">
+    <path d="M 72 252 Q 81 247 90 252 T 108 252"/>
+    <path d="M 485 342 Q 494 337 503 342 T 521 342"/>
+    <path d="M 562 326 Q 571 321 580 326 T 598 326"/>
+   </g>
+
+   <!-- 둥글고 부드러운 제주 본섬 & 우도 일러스트 -->
+   <path d="${islandD}" fill="#f3f6ea" stroke="#718b7e" stroke-width="3.4" stroke-linejoin="round"/>
+   <ellipse cx="${udoP.x.toFixed(1)}" cy="${udoP.y.toFixed(1)}" rx="9" ry="13" transform="rotate(-18 ${udoP.x.toFixed(1)} ${udoP.y.toFixed(1)})" fill="#f3f6ea" stroke="#718b7e" stroke-width="3"/>
+
+   <!-- 심플 한라산 일러스트 (텍스트 없음) -->
+   <g>
+    <ellipse cx="${hallasanP.x.toFixed(1)}" cy="${(hallasanP.y+4).toFixed(1)}" rx="74" ry="34" fill="#e2ece0" opacity="0.88"/>
+    <polygon points="${(hallasanP.x-34).toFixed(1)},${(hallasanP.y+16).toFixed(1)} ${hallasanP.x.toFixed(1)},${(hallasanP.y-18).toFixed(1)} ${(hallasanP.x+34).toFixed(1)},${(hallasanP.y+16).toFixed(1)}" fill="#c2d6c4" stroke="#718b7e" stroke-width="2.8" stroke-linejoin="round"/>
+    <polygon points="${(hallasanP.x-11).toFixed(1)},${(hallasanP.y-6).toFixed(1)} ${hallasanP.x.toFixed(1)},${(hallasanP.y-18).toFixed(1)} ${(hallasanP.x+11).toFixed(1)},${(hallasanP.y-6).toFixed(1)}" fill="#ffffff"/>
+   </g>
+
+   <!-- 좌측 상단 DAY 배지 -->
+   <g>
+    <rect x="16" y="14" width="66" height="24" rx="8" fill="#ffffff" fill-opacity="0.92" stroke="#d5e3de" stroke-width="1.2"/>
+    <text x="49" y="30" text-anchor="middle" font-size="11.5" font-weight="900" fill="#587568">DAY 0${currentDay+1}</text>
+   </g>
+
+   <!-- 이동 동선 및 번호 핀 -->
+   ${routesSvg}
+   ${pinsSvg}
   </svg>
  `;
 }
@@ -493,13 +558,13 @@ function renderMap(){
  const d = days[currentDay];
  $("#map").innerHTML = buildRouteSvg(d.route);
 
- // 날짜 선택 버튼
+ // 날짜 선택 버튼 (일정 탭과 동일 스타일)
  $("#mapDays").innerHTML = days.map((x,i) =>
    `<button class="${i===currentDay?"active":""}"
    onclick="setDay(${i})">${x.short}</button>`
  ).join("");
 
- // 번호 순서에 맞춘 장소 목록 및 기존 길찾기 버튼 유지
+ // 번호 순서에 맞춘 장소 목록 및 길찾기 3종 버튼
  $("#mapList").innerHTML = d.route.map((id,i) => {
    const p = places[id];
    return `
