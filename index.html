@@ -25,6 +25,10 @@
 .footer{text-align:center;color:#93a097;font-size:11px;padding:24px 0 4px}
 @media(min-width:600px){.wrap{padding-left:22px;padding-right:22px}.hero h1{font-size:34px}.poster{min-height:235px;padding:23px}.poster h3{font-size:29px}.flight-strip{gap:14px}.info-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:370px){.wrap{padding-left:12px;padding-right:12px}.hero h1{font-size:26px}.flight{padding:10px}.flight strong{font-size:19px}.navtabs button{font-size:11px}.info-grid{grid-template-columns:1fr}}
+#poster {
+  touch-action: pan-y;
+  cursor: grab;
+}
 </style>
 </head>
 <body>
@@ -222,7 +226,7 @@ function openKakaoRoute(lat,lng,name){const fallback=`kakaomap://open?page=route
 function renderDay(){const d=days[currentDay];$("#dayContent").innerHTML=`<div class="day-banner"><h2>${d.date}</h2><p>${d.title}</p></div><div class="timeline">${d.events.map((e,i)=>{const id=d.route.find(x=>places[x]?.name===e[1])||d.route.find(x=>e[1].includes(places[x]?.name));const extra=e[2]?`<div class="sub">${e[2]}</div>`:"";return `<article class="event"><time>${e[0]}</time><h3>${e[1]}</h3><p>${e[2]||""}</p>${id?navButtons(id):""}</article>`}).join("")}</div>${currentDay===1?'<div class="note">한라산은 당일 기상·적설·탐방 통제와 주차 상황이 우선입니다. 영실 입산 통제시각 12:00, 윗세오름 하산 통제시각 15:00을 확인하고 무리하지 마세요.</div>':""}${currentDay===3?'<div class="note">렌터카 반납 예약은 12:00까지입니다. 카페 체류시간을 줄여서라도 반납 시각을 지켜 주세요. 반납 후 공항 셔틀 이동시간도 필요합니다.</div>':""}`;}
 function showPanel(id){currentPanel=id;document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-panel]").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));if(id==="mapPanel")setTimeout(initMap,80);if(id==="schedule")renderDay();window.scrollTo({top:document.querySelector(".navtabs").offsetTop-4,behavior:"smooth"});}
 document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
-$("#prev").onclick=()=>setDay(currentDay-1);$("#next").onclick=()=>setDay(currentDay+1);$("#openDay").onclick=()=>showPanel("schedule");$("#poster").onclick=()=>showPanel("schedule");
+$("#prev").onclick=()=>setDay(currentDay-1);$("#next").onclick=()=>setDay(currentDay+1);$("#openDay").onclick=()=>showPanel("schedule");let startX = 0; let startY = 0; let swipeHappened = false;  const poster = $("#poster");  poster.addEventListener("pointerdown", e => {   startX = e.clientX;   startY = e.clientY;   swipeHappened = false; });  poster.addEventListener("pointerup", e => {   const dx = e.clientX - startX;   const dy = e.clientY - startY;    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {     swipeHappened = true;     setDay(currentDay + (dx < 0 ? 1 : -1));   } });  poster.addEventListener("click", e => {   if (swipeHappened) {     e.preventDefault();     e.stopImmediatePropagation();     swipeHappened = false;   } }, true);  poster.onclick = () => showPanel("schedule");
 function getInitialDay(){const now=new Date();const start=new Date("2026-12-26T00:00:00+09:00"),end=new Date("2026-12-29T23:59:59+09:00");if(now<start)return 0;if(now>end)return 0;return Math.floor((new Date(now.toLocaleString("en-US",{timeZone:"Asia/Seoul"}))-new Date("2026-12-26T00:00:00"))/86400000);}
 
 function googleRouteUrl(pts){
