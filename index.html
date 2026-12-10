@@ -7,8 +7,6 @@
 <meta name="description" content="2026년 12월 부모님 제주 여행 안내">
 <title>JEJU TRIP · 부모님 제주 여행</title>
 <link rel="preconnect" href="https://unpkg.com">
-<link rel="preconnect" href="https://tile.openstreetmap.org">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--green:#587568;--green2:#789486;--pale:#e9f0eb;--pale2:#f3f6f2;--ink:#25352e;--muted:#718078;--line:#e2e9e3;--cream:#fbfcf9;--white:#fff;--sand:#f3efe5;--shadow:0 8px 24px rgba(45,70,57,.07)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.55}button,a{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:0 auto;padding:0 16px 104px}.hero{padding:24px 0 14px}.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--green);font-weight:800}.hero h1{font-size:29px;line-height:1.2;margin:7px 0 6px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);font-size:14px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{background:var(--pale);color:var(--green);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
@@ -20,11 +18,11 @@
 .day-banner{background:var(--pale2);border:1px solid var(--line);padding:16px;border-radius:17px;margin:5px 0 14px}.day-banner h2{margin:0;font-size:21px;letter-spacing:-.04em}.day-banner p{margin:4px 0 0;color:var(--muted);font-size:13px}
 .timeline{position:relative;margin:12px 0 0 6px;padding-left:20px;border-left:2px solid #dce7df}.event{position:relative;padding:0 0 19px 9px}.event:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--green2);left:-26px;top:6px;border:3px solid var(--cream);box-shadow:0 0 0 1px #cbd9cf}.event time{font-size:12px;color:var(--green);font-weight:900;letter-spacing:.02em}.event h3{font-size:16px;margin:2px 0 3px;letter-spacing:-.02em}.event p{font-size:13px;color:var(--muted);margin:0 0 7px}.event .sub{font-size:12px;color:#58695f;background:#f1f5f1;padding:9px 11px;border-radius:10px;margin-top:7px}.place-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.mini-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #dce6de;background:#fff;color:var(--green);padding:8px 11px;border-radius:10px;font-size:12px;font-weight:800}.mini-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
 .note{background:#fff8e9;border:1px solid #f0e5c9;border-radius:13px;padding:12px 13px;color:#756343;font-size:13px;margin:12px 0}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.info-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}.info-card .ico{font-size:20px}.info-card h3{font-size:14px;margin:7px 0 4px}.info-card p{font-size:12px;color:var(--muted);margin:0}.info-card strong{color:var(--green)}
-#map{height:390px;border-radius:18px;border:1px solid var(--line);z-index:1}.map-tools{display:flex;gap:7px;overflow:auto;padding:10px 0}.map-tools button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;font-weight:800}.map-tools button.active{background:var(--green);color:#fff;border-color:var(--green)}.map-list{display:grid;gap:8px;margin-top:12px}.map-place{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px}.num{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--pale);color:var(--green);font-size:12px;font-weight:900;flex:0 0 auto}.map-place div:nth-child(2){flex:1;min-width:0}.map-place b{display:block;font-size:13px}.map-place small{color:var(--muted);font-size:11px}.map-place button{border:0;background:var(--pale);color:var(--green);border-radius:9px;padding:8px 10px;font-size:11px;font-weight:900}
+#map{height:390px;border-radius:18px;border:1px solid var(--line);overflow:hidden;background:#eef1eb}
+#map iframe{width:100%;height:100%;border:0;display:block}.map-tools{display:flex;gap:7px;overflow:auto;padding:10px 0}.map-tools button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;font-weight:800}.map-tools button.active{background:var(--green);color:#fff;border-color:var(--green)}.map-list{display:grid;gap:8px;margin-top:12px}.map-place{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px}.num{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--pale);color:var(--green);font-size:12px;font-weight:900;flex:0 0 auto}.map-place div:nth-child(2){flex:1;min-width:0}.map-place b{display:block;font-size:13px}.map-place small{color:var(--muted);font-size:11px}.map-place button{border:0;background:var(--pale);color:var(--green);border-radius:9px;padding:8px 10px;font-size:11px;font-weight:900}
 .guide-section{margin:16px 0}.guide-section h3{font-size:16px;margin:0 0 9px}.guide-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}.guide-card h4{font-size:15px;margin:0 0 9px}.kv{display:grid;grid-template-columns:92px 1fr;gap:7px;font-size:13px;padding:6px 0;border-bottom:1px solid #f0f3f0}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}.kv b{font-weight:700}.big-time{background:var(--pale);color:var(--green);font-size:17px;font-weight:900;border-radius:12px;padding:10px 12px;display:inline-block;margin-bottom:8px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.95);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;backdrop-filter:blur(12px)}.bottom-inner{width:100%;max-width:720px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bottom-inner button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:4px}.bottom-inner button span{display:block;font-size:19px;margin-bottom:1px}.bottom-inner button.active{color:var(--green);font-weight:900}
 .footer{text-align:center;color:#93a097;font-size:11px;padding:24px 0 4px}
-.leaflet-popup-content-wrapper{border-radius:12px}.leaflet-popup-content{font-family:inherit;font-size:13px}
 @media(min-width:600px){.wrap{padding-left:22px;padding-right:22px}.hero h1{font-size:34px}.poster{min-height:235px;padding:23px}.poster h3{font-size:29px}.flight-strip{gap:14px}.info-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:370px){.wrap{padding-left:12px;padding-right:12px}.hero h1{font-size:26px}.flight{padding:10px}.flight strong{font-size:19px}.navtabs button{font-size:11px}.info-grid{grid-template-columns:1fr}}
 </style>
@@ -141,7 +139,6 @@
 <div class="bottom-nav"><div class="bottom-inner">
  <button class="active" data-panel="home"><span>⌂</span>홈</button><button data-panel="schedule"><span>▤</span>일정</button><button data-panel="mapPanel"><span>⌖</span>지도</button><button data-panel="guide"><span>＋</span>안내</button>
 </div></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const places={
  airport:{name:"제주국제공항",lat:33.506923,lng:126.492993,addr:"제주특별자치도 제주시 공항로 2"},
@@ -227,8 +224,78 @@ function showPanel(id){currentPanel=id;document.querySelectorAll(".panel").forEa
 document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
 $("#prev").onclick=()=>setDay(currentDay-1);$("#next").onclick=()=>setDay(currentDay+1);$("#openDay").onclick=()=>showPanel("schedule");$("#poster").onclick=()=>showPanel("schedule");
 function getInitialDay(){const now=new Date();const start=new Date("2026-12-26T00:00:00+09:00"),end=new Date("2026-12-29T23:59:59+09:00");if(now<start)return 0;if(now>end)return 0;return Math.floor((new Date(now.toLocaleString("en-US",{timeZone:"Asia/Seoul"}))-new Date("2026-12-26T00:00:00"))/86400000);}
-function initMap(){if(!window.L){$("#map").innerHTML="지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.";return;}if(!map){map=L.map("map").setView([33.37,126.65],9);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; OpenStreetMap'}).addTo(map);}renderMap();}
-function renderMap(){if(!map)return;markers.forEach(m=>map.removeLayer(m));markers=[];const d=days[currentDay],pts=d.route.map(id=>places[id]);const latlngs=pts.map(p=>[p.lat,p.lng]);pts.forEach((p,i)=>{const marker=L.marker([p.lat,p.lng]).addTo(map).bindPopup(`<b>${i+1}. ${p.name}</b><br>${p.addr}`);markers.push(marker);});if(latlngs.length){const line=L.polyline(latlngs,{color:"#587568",weight:4,opacity:.8,dashArray:"7 7"}).addTo(map);markers.push(line);map.fitBounds(line.getBounds().pad(.15));}$("#mapDays").innerHTML=days.map((x,i)=>`<button class="${i===currentDay?"active":""}" onclick="setDay(${i});renderMap()">${x.short}</button>`).join("");$("#mapList").innerHTML=d.route.map((id,i)=>{const p=places[id];return `<div class="map-place"><div class="num">${i+1}</div><div><b>${p.name}</b><small>${p.addr}</small></div><button onclick="window.location.href='${/iPhone|iPad|iPod/i.test(navigator.userAgent)?`tmap://route?rGoName=${encodeURIComponent(p.name)}&rGoX=${p.lng}&rGoY=${p.lat}`:`tmap://route?goalname=${encodeURIComponent(p.name)}&goalx=${p.lng}&goaly=${p.lat}`}';">길찾기</button></div>`}).join("");}
+
+function googleRouteUrl(pts){
+ const enc = encodeURIComponent;
+ if(!pts.length) return "https://www.google.com/maps";
+
+ const origin = `${pts[0].lat},${pts[0].lng}`;
+ const destination = `${pts[pts.length-1].lat},${pts[pts.length-1].lng}`;
+ const waypoints = pts.slice(1,-1)
+   .map(p => `${p.lat},${p.lng}`)
+   .join("|");
+
+ return `https://www.google.com/maps/dir/?api=1&origin=${enc(origin)}&destination=${enc(destination)}${waypoints ? `&waypoints=${enc(waypoints)}` : ""}&travelmode=driving`;
+}
+
+function initMap(){
+ renderMap();
+}
+
+function renderMap(){
+ const d = days[currentDay];
+ const pts = d.route.map(id => places[id]);
+
+ // 해당 날짜의 중간 지점을 기준으로 Google 지도 표시
+ const centerPoint = pts.length
+   ? pts[Math.floor((pts.length-1)/2)]
+   : {lat:33.38,lng:126.55};
+
+ const center = `${centerPoint.lat},${centerPoint.lng}`;
+
+ $("#map").innerHTML = `
+   <iframe
+     title="Google 지도"
+     loading="lazy"
+     referrerpolicy="no-referrer-when-downgrade"
+     src="https://maps.google.com/maps?q=${encodeURIComponent(center)}&z=11&output=embed">
+   </iframe>
+ `;
+
+ // 날짜 선택 버튼
+ $("#mapDays").innerHTML = days.map((x,i) =>
+   `<button class="${i===currentDay?"active":""}"
+   onclick="setDay(${i});renderMap()">${x.short}</button>`
+ ).join("");
+
+ // 전체 경로와 개별 장소 안내
+ $("#mapList").innerHTML = `
+   <a class="mini-btn primary"
+      style="display:block;text-align:center;text-decoration:none;padding:13px"
+      href="${googleRouteUrl(pts)}"
+      target="_blank" rel="noopener">
+      이날 전체 경로를 Google 지도에서 보기
+   </a>
+ ` + d.route.map((id,i) => {
+   const p = places[id];
+   const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.lat+","+p.lng)}`;
+
+   return `
+     <div class="map-place">
+       <div class="num">${i+1}</div>
+       <div>
+         <b>${p.name}</b>
+         <small>${p.addr}</small>
+       </div>
+       <a class="mini-btn"
+          href="${url}"
+          target="_blank" rel="noopener">
+          지도 보기
+       </a>
+     </div>
+   `;
+ }).join("");
+}
 setDay(getInitialDay());
 </script>
 </body>
