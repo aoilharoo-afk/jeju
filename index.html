@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#587568">
+<meta name="description" content="2026년 12월 부모님 제주 여행 안내">
+<title>JEJU TRIP · 부모님 제주 여행</title>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--green:#587568;--green2:#789486;--pale:#e9f0eb;--pale2:#f3f6f2;--ink:#25352e;--muted:#718078;--line:#e2e9e3;--cream:#fbfcf9;--white:#fff;--sand:#f3efe5;--shadow:0 8px 24px rgba(45,70,57,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.55}button,a{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:0 auto;padding:0 16px 104px}.hero{padding:24px 0 14px}.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--green);font-weight:800}.hero h1{font-size:29px;line-height:1.2;margin:7px 0 6px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);font-size:14px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{background:var(--pale);color:var(--green);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.flight-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}.flight{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow)}.flight small{color:var(--muted);font-size:11px;font-weight:700}.flight b{display:block;font-size:15px;margin:4px 0}.flight strong{font-size:21px;color:var(--green);letter-spacing:-.03em}.flight span{display:block;font-size:12px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:23px 0 11px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.03em}.section-head p{font-size:12px;color:var(--muted);margin:0}
+.poster-shell{position:relative}.poster{border-radius:22px;overflow:hidden;background:linear-gradient(140deg,#e8f0e9,#f5f4eb);min-height:218px;padding:19px;position:relative;box-shadow:var(--shadow);border:1px solid #e1e9e2}.poster:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-45px;top:-48px;background:rgba(255,255,255,.46)}.poster-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center}.poster-day{font-size:12px;font-weight:900;color:var(--green);letter-spacing:.12em}.poster-date{font-size:13px;color:var(--muted);font-weight:700}.poster h3{position:relative;z-index:1;font-size:25px;line-height:1.25;letter-spacing:-.04em;margin:19px 0 7px;max-width:85%}.poster-desc{position:relative;z-index:1;color:#607267;font-size:14px;margin:0;max-width:80%}.poster-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}.poster-chip{font-size:12px;border:1px solid rgba(88,117,104,.18);background:rgba(255,255,255,.65);padding:5px 9px;border-radius:999px;color:#52695d}.poster-actions{display:flex;align-items:center;justify-content:space-between;margin-top:11px}.arrow-group{display:flex;gap:8px}.circle-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--green);font-size:20px}.dots{display:flex;gap:6px}.dot{width:7px;height:7px;border-radius:20px;background:#d4dfd6}.dot.active{width:21px;background:var(--green)}.poster-open{border:0;background:var(--green);color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:800}
+.navtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;position:sticky;top:0;z-index:20;padding:10px 0;background:rgba(251,252,249,.94);backdrop-filter:blur(12px)}.navtabs button{border:1px solid var(--line);border-radius:12px;padding:10px 4px;background:#fff;color:var(--muted);font-size:12px;font-weight:800}.navtabs button.active{background:var(--green);border-color:var(--green);color:#fff}
+.panel{display:none}.panel.active{display:block}.day-switch{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.day-switch button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:800}.day-switch button.active{background:var(--pale);border-color:#cddbd0;color:var(--green)}
+.day-banner{background:var(--pale2);border:1px solid var(--line);padding:16px;border-radius:17px;margin:5px 0 14px}.day-banner h2{margin:0;font-size:21px;letter-spacing:-.04em}.day-banner p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.timeline{position:relative;margin:12px 0 0 6px;padding-left:20px;border-left:2px solid #dce7df}.event{position:relative;padding:0 0 19px 9px}.event:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--green2);left:-26px;top:6px;border:3px solid var(--cream);box-shadow:0 0 0 1px #cbd9cf}.event time{font-size:12px;color:var(--green);font-weight:900;letter-spacing:.02em}.event h3{font-size:16px;margin:2px 0 3px;letter-spacing:-.02em}.event p{font-size:13px;color:var(--muted);margin:0 0 7px}.event .sub{font-size:12px;color:#58695f;background:#f1f5f1;padding:9px 11px;border-radius:10px;margin-top:7px}.place-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.mini-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #dce6de;background:#fff;color:var(--green);padding:8px 11px;border-radius:10px;font-size:12px;font-weight:800}.mini-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.note{background:#fff8e9;border:1px solid #f0e5c9;border-radius:13px;padding:12px 13px;color:#756343;font-size:13px;margin:12px 0}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.info-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}.info-card .ico{font-size:20px}.info-card h3{font-size:14px;margin:7px 0 4px}.info-card p{font-size:12px;color:var(--muted);margin:0}.info-card strong{color:var(--green)}
+#map{height:390px;border-radius:18px;border:1px solid var(--line);z-index:1}.map-tools{display:flex;gap:7px;overflow:auto;padding:10px 0}.map-tools button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;font-weight:800}.map-tools button.active{background:var(--green);color:#fff;border-color:var(--green)}.map-list{display:grid;gap:8px;margin-top:12px}.map-place{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px}.num{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--pale);color:var(--green);font-size:12px;font-weight:900;flex:0 0 auto}.map-place div:nth-child(2){flex:1;min-width:0}.map-place b{display:block;font-size:13px}.map-place small{color:var(--muted);font-size:11px}.map-place button{border:0;background:var(--pale);color:var(--green);border-radius:9px;padding:8px 10px;font-size:11px;font-weight:900}
+.guide-section{margin:16px 0}.guide-section h3{font-size:16px;margin:0 0 9px}.guide-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}.guide-card h4{font-size:15px;margin:0 0 9px}.kv{display:grid;grid-template-columns:92px 1fr;gap:7px;font-size:13px;padding:6px 0;border-bottom:1px solid #f0f3f0}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}.kv b{font-weight:700}.big-time{background:var(--pale);color:var(--green);font-size:17px;font-weight:900;border-radius:12px;padding:10px 12px;display:inline-block;margin-bottom:8px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.95);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;backdrop-filter:blur(12px)}.bottom-inner{width:100%;max-width:720px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bottom-inner button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:4px}.bottom-inner button span{display:block;font-size:19px;margin-bottom:1px}.bottom-inner button.active{color:var(--green);font-weight:900}
+.footer{text-align:center;color:#93a097;font-size:11px;padding:24px 0 4px}
+.leaflet-popup-content-wrapper{border-radius:12px}.leaflet-popup-content{font-family:inherit;font-size:13px}
+@media(min-width:600px){.wrap{padding-left:22px;padding-right:22px}.hero h1{font-size:34px}.poster{min-height:235px;padding:23px}.poster h3{font-size:29px}.flight-strip{gap:14px}.info-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:370px){.wrap{padding-left:12px;padding-right:12px}.hero h1{font-size:26px}.flight{padding:10px}.flight strong{font-size:19px}.navtabs button{font-size:11px}.info-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="topline"><div class="eyebrow">JEJU · HAPPY TRIP</div><span class="pill">2026.12.26 — 12.29</span></div>
+ <h1>행복한 제주 3박 4일</h1>
+ <p>편안하게 즐기는 겨울 제주 여행</p>
+</header>
+<div class="flight-strip">
+ <div class="flight"><small>가는 편 · 12.26 토</small><b>진에어 LJ7483</b><strong>10:40 → 11:50</strong><br><span>청주 CJJ → 제주 CJU</span></div>
+ <div class="flight"><small>오는 편 · 12.29 화</small><b>진에어 LJ7486</b><strong>14:05 → 15:15</strong><br><span>제주 CJU → 청주 CJJ</span></div>
+</div>
+<div class="section-head"><h2>여행 일정 한눈에 보기</h2><p>날짜 카드를 눌러 상세 일정 확인</p></div>
+<div class="poster-shell">
+ <div class="poster" id="poster">
+  <div class="poster-top"><span class="poster-day" id="posterDay">DAY 01</span><span class="poster-date" id="posterDate">12월 26일 · 토요일</span></div>
+  <h3 id="posterTitle">제주 도착, 동백꽃과 녹차밭</h3>
+  <p class="poster-desc" id="posterDesc">렌터카 픽업부터 서쪽 관광까지</p>
+  <div class="poster-chips" id="posterChips"></div>
+ </div>
+ <div class="poster-actions"><div class="dots" id="dots"></div><div class="arrow-group"><button class="circle-btn" id="prev" aria-label="이전 일정">‹</button><button class="circle-btn" id="next" aria-label="다음 일정">›</button><button class="poster-open" id="openDay">일정 자세히 보기</button></div></div>
+</div>
+<nav class="navtabs" aria-label="주요 메뉴">
+ <button class="active" data-panel="home">홈</button><button data-panel="schedule">일정</button><button data-panel="mapPanel">지도</button><button data-panel="guide">추가 안내</button>
+</nav>
+<section class="panel active" id="home">
+ <div class="section-head"><h2>여행 핵심 정보</h2><p>필요할 때 빠르게 확인하세요</p></div>
+ <div class="info-grid">
+  <div class="info-card"><div class="ico">🚙</div><h3>렌터카 이용</h3><p><strong>12/26 12:00</strong> 픽업<br><strong>12/29 12:00</strong> 반납</p></div>
+  <div class="info-card"><div class="ico">🏨</div><h3>숙소 이동</h3><p>서귀포 호텔 2박<br>휘닉스 아일랜드 1박</p></div>
+  <div class="info-card"><div class="ico">🥾</div><h3>한라산 영실</h3><p>12/27 일요일<br>방한·아이젠 준비</p></div>
+ </div>
+ <div class="note">12월 29일은 렌터카 반납이 정오(12:00)까지예요. 카페에서 너무 늦게 출발하지 않도록 여유 있게 움직여 주세요.</div>
+ <div class="section-head"><h2>오늘의 일정</h2><p id="todayLabel">여행 전 미리보기 · DAY 1</p></div>
+ <div id="todaySummary" class="guide-card"></div>
+</section>
+<section class="panel" id="schedule">
+ <div class="section-head"><h2>날짜별 상세 일정</h2><p>시간순으로 확인하세요</p></div>
+ <div class="day-switch" id="daySwitch"></div>
+ <div id="dayContent"></div>
+</section>
+<section class="panel" id="mapPanel">
+ <div class="section-head"><h2>날짜별 이동 지도</h2><p>장소를 누르면 내비게이션 연결</p></div>
+ <div class="map-tools" id="mapDays"></div>
+ <div id="map"></div>
+ <div class="note">지도는 방문 장소의 위치와 순서를 확인하는 참고용입니다. 실제 운전은 아래 장소별 길찾기 버튼을 눌러 실행해 주세요.</div>
+ <div class="map-list" id="mapList"></div>
+</section>
+<section class="panel" id="guide">
+ <div class="section-head"><h2>추가 안내사항</h2><p>항공 · 렌터카 · 숙소 · 준비물</p></div>
+ <div class="guide-section">
+  <h3>✈️ 항공편</h3>
+  <div class="guide-card">
+   <h4>가는 편 · 12월 26일(토)</h4><div class="big-time">10:40 청주 출발 → 11:50 제주 도착</div>
+   <div class="kv"><span>항공사 / 편명</span><b>진에어 LJ7483</b></div><div class="kv"><span>좌석</span><b>아빠 33B · 엄마 33A</b></div>
+  </div>
+  <div class="guide-card">
+   <h4>오는 편 · 12월 29일(화)</h4><div class="big-time">14:05 제주 출발 → 15:15 청주 도착</div>
+   <div class="kv"><span>항공사 / 편명</span><b>진에어 LJ7486</b></div><div class="kv"><span>좌석</span><b>엄마 33E · 아빠 33F</b></div>
+  </div>
+  <div class="guide-card"><h4>탑승 및 수하물</h4>
+   <div class="kv"><span>무료 수하물</span><b>기내 12kg + 위탁 15kg (1인 기준, 왕복 동일)</b></div>
+   <div class="kv"><span>탑승권</span><b>자동 체크인 후 모바일 탑승권을 카카오톡으로 전달 예정</b></div>
+   <div class="kv"><span>공항 도착</span><b>출발 약 2시간 전을 목표로 여유 있게 도착</b></div>
+  </div>
+ </div>
+ <div class="guide-section">
+  <h3>🚙 렌터카</h3>
+  <div class="guide-card">
+   <h4>조이렌트카 · 지프 랭글러</h4><div class="big-time">12/26(토) 12:00 → 12/29(화) 12:00</div>
+   <div class="kv"><span>대여 시간</span><b>총 72시간</b></div><div class="kv"><span>차량</span><b>지프 랭글러</b></div>
+   <div class="kv"><span>예약 조건</span><b>고급면책</b></div>
+   <p style="font-size:12px;color:var(--muted);margin:10px 0 0">렌터카 업체 셔틀 통해 이동 및 인수 예정. 반납 후에도 공항 이동 셔틀 시간을 고려해 주세요.</p>
+  </div>
+ </div>
+ <div class="guide-section">
+  <h3>🏨 숙소</h3>
+  <div class="guide-card"><h4>서귀포 호텔 · 2박</h4>
+   <div class="kv"><span>숙박일</span><b>12/26(토) ~ 12/28(월)</b></div><div class="kv"><span>주소</span><b>제주특별자치도 서귀포시 상예로 319</b></div>
+   <div class="kv"><span>객실</span><b>양실 · 19㎡</b></div><div class="kv"><span>체크인/아웃</span><b>15:00 / 11:00</b></div><div class="kv"><span>주차</span><b>무료 주차 가능</b></div>
+   <div class="kv"><span>조식</span><b>1층 한라정 · 07:30~09:30</b></div><div class="kv"><span>조식 요금</span><b>사전 예약 시 1인 8,000원</b></div><div class="kv"><span>예약 마감</span><b>이용 전날 21:00까지</b></div>
+  </div>
+  <div class="guide-card"><h4>휘닉스 아일랜드 제주 · 1박</h4>
+   <div class="kv"><span>숙박일</span><b>12/28(월) ~ 12/29(화)</b></div><div class="kv"><span>주소</span><b>제주특별자치도 서귀포시 성산읍 섭지코지로 107</b></div>
+   <div class="kv"><span>객실</span><b>로얄 · 110.86㎡</b></div><div class="kv"><span>체크인/아웃</span><b>15:00 / 11:00</b></div><div class="kv"><span>주차</span><b>무료 주차 가능</b></div>
+   <div class="kv"><span>조식</span><b>B동 1층 코지 · 07:00~10:30</b></div><div class="kv"><span>조식 요금</span><b>현장 결제 시 1인 33,000원</b></div><div class="kv">
+
+  </div>
+ </div>
+ <div class="guide-section">
+  <h3>🎒 준비물 및 출발 전 확인</h3>
+  <div class="guide-card">
+   <h4>한라산 영실 코스</h4>
+   <div class="kv"><span>필수 준비</span><b>아이젠, 방한복, 장갑, 여벌옷, 따뜻한 물, 행동식</b></div>
+   <div class="kv"><span>통제 시각</span><b>영실 입산 12:00 · 윗세오름 하산 15:00 (당일 공지 우선)</b></div>
+   <div class="kv"><span>주의</span><b>출발 전 한라산국립공원 기상·적설·탐방 통제 확인</b></div>
+  </div>
+  <div class="guide-card">
+   <h4>여행 전 확인 체크리스트</h4>
+   <label class="kv"><span><input type="checkbox"> 항공</span><b>모바일 탑승권 카카오톡 수신 확인</b></label>
+   <label class="kv"><span><input type="checkbox"> 렌터카</span><b>주유옵션 확인</b></label>
+   <label class="kv"><span><input type="checkbox"> 숙소</span><b>휘닉스 아일랜드 객실·조식 정보 확인</b></label>
+   <label class="kv"><span><input type="checkbox"> 한라산</span><b>전날 통제·날씨·도로 상황 확인</b></label>
+   <label class="kv"><span><input type="checkbox"> 식사</span><b>식당 영업일·라스트오더·메뉴 재확인</b></label>
+  </div>
+ </div>
+ <div class="note">예약확인번호·개인 연락처는 공개 웹페이지에 넣지 않았어요. 필요한 정보는 부모님께 별도로 전달해 주세요.</div>
+</section>
+<div class="footer">JEJU FAMILY TRIP · 2026 WINTER<br>안전하고 편안한 제주 여행 되세요 🌿</div>
+</div>
+<div class="bottom-nav"><div class="bottom-inner">
+ <button class="active" data-panel="home"><span>⌂</span>홈</button><button data-panel="schedule"><span>▤</span>일정</button><button data-panel="mapPanel"><span>⌖</span>지도</button><button data-panel="guide"><span>＋</span>안내</button>
+</div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const places={
+ airport:{name:"제주국제공항",lat:33.506923,lng:126.492993,addr:"제주특별자치도 제주시 공항로 2"},
+ joy:{name:"조이렌트카",lat:33.498477,lng:126.476985,addr:"제주특별자치도 제주시"},
+ dodo:{name:"도도리고기국수",lat:33.502900,lng:126.486730,addr:"제주특별자치도 제주시"},
+ camellia:{name:"카멜리아힐",lat:33.290140,lng:126.368365,addr:"제주특별자치도 서귀포시 안덕면 병악로 166"},
+ osulloc:{name:"오설록 티뮤지엄",lat:33.306084,lng:126.289393,addr:"제주특별자치도 서귀포시 안덕면 신화역사로 15"},
+ don:{name:"돈방석수산",lat:33.217641,lng:126.249808,addr:"제주특별자치도 서귀포시 대정읍"},
+ hotel:{name:"국군복지단 서귀포 호텔",lat:33.273287,lng:126.394547,addr:"제주특별자치도 서귀포시 상예로 319"},
+ yeongsil:{name:"영실통제소",lat:33.348612,lng:126.496453,addr:"제주특별자치도 서귀포시 하원동 산1-1"},
+ sodam:{name:"소담명가찰솥밥",lat:33.252468,lng:126.442718,addr:"제주특별자치도 서귀포시"},
+ geuttae:{name:"중문그때그집",lat:33.264276,lng:126.390091,addr:"제주특별자치도 서귀포시"},
+ daepo:{name:"대포 주상절리대",lat:33.238028,lng:126.426140,addr:"제주특별자치도 서귀포시 이어도로 36-24"},
+ cheonji:{name:"천지연폭포",lat:33.246968,lng:126.554425,addr:"제주특별자치도 서귀포시 남성중로 2-15"},
+ badang:{name:"바당길 서귀포점",lat:33.263324,lng:126.640892,addr:"제주특별자치도 서귀포시 남원읍 공천포로 47-4"},
+ keuneung:{name:"큰엉해안경승지",lat:33.273237,lng:126.703386,addr:"제주특별자치도 서귀포시 남원읍 태위로 522-17"},
+ phoenix:{name:"휘닉스 아일랜드 제주",lat:33.430292,lng:126.929364,addr:"제주특별자치도 서귀포시 성산읍 섭지코지로 107"},
+ cheong:{name:"제주로운청해원",lat:33.436686,lng:126.920678,addr:"제주특별자치도 서귀포시 성산읍 신양로 101"},
+ seongsan:{name:"성산일출봉",lat:33.458883,lng:126.940823,addr:"제주특별자치도 서귀포시 성산읍 일출로 284-12"},
+ meomun:{name:"머문 베이커리카페",lat:33.555647,lng:126.795796,addr:"제주특별자치도 제주시 구좌읍"}
+};
+const days=[
+ {date:"12월 26일 · 토요일",short:"12/26",title:"제주 도착, 동백꽃과 녹차밭",desc:"렌터카 픽업부터 서쪽 관광까지",chips:["10:40 출발","카멜리아힐","오설록","방어회"],route:["airport","joy","dodo","camellia","osulloc","don","hotel"],events:[
+ ["10:40~11:50","청주 → 제주","진에어 LJ7483 · 청주공항에서 출발해 제주 도착"],
+ ["11:50~12:40","제주공항 도착 · 렌터카 수령","조이렌트카 셔틀 이동 및 차량 인수. 예약 시작 시각은 12:00"],
+ ["12:40~13:20","점심 · 도도리고기국수","고기국수로 점심식사"],
+ ["13:20~14:20","카멜리아힐 이동","제주공항 인근에서 카멜리아힐로 이동"],
+ ["14:20~16:05","카멜리아힐","동백꽃과 정원 산책. 사진은 관람 초반에 여유 있게 촬영"],
+ ["16:05~16:25","오설록 티뮤지엄 이동","카멜리아힐에서 오설록으로 이동"],
+ ["16:25~18:00","오설록 티뮤지엄","차·디저트, 기념품 구경. 주말 대기와 주문 마감 확인"],
+ ["18:00~19:00","돈방석수산 이동","모슬포항 방향으로 이동"],
+ ["19:00~20:00","저녁 · 돈방석수산","방어회. 2인 최소 주문량·매운탕 포함 여부·익힌 메뉴 사전 문의"],
+ ["20:00~","서귀포 호텔","숙소 이동 및 체크인"]
+ ]},
+ {date:"12월 27일 · 일요일",short:"12/27",title:"한라산 영실 코스",desc:"아침 식사 후 윗세오름까지 여유로운 산행",chips:["한라산 영실 코스","솥밥","흑돼지","새연교 야경"],route:["hotel","yeongsil","sodam","hotel"],events:[
+ ["07:00~07:30","기상 및 출발 준비","방한복·아이젠·행동식·따뜻한 물 확인"],
+ ["07:30~08:00","호텔 조식","서귀포 호텔 1층 한라정"],
+ ["08:00~08:40","영실통제소 이동","도로·주차 상황에 따라 변동. 상부 주차장 진입 여부는 현장 안내 우선"],
+ ["08:40~09:00","주차 및 산행 준비","탐방로 입구까지 이동하고 장비 점검"],
+ ["09:00~13:30","한라산 영실 코스","윗세오름 기준 왕복. 휴식·사진 포함 약 4시간 30분 확보"],
+ ["13:30~14:00","점심식당 이동","영실에서 소담명가찰솥밥 방향으로 이동"],
+ ["14:00~15:00","점심 · 소담명가찰솥밥","솥밥 정식. 산행 중 행동식은 따로 먹고 하산 후 식사"],
+ ["15:00~15:30","호텔 복귀","점심식당에서 서귀포 호텔로 이동"],
+ ["15:30~18:00","휴식","샤워·옷 갈아입기·충분한 휴식"],
+ ["18:00~19:00","저녁식사","호텔 내 한라정 또는 중문그때그집 중 컨디션에 따라 선택"],
+ ["19:00~","자유시간","피곤하면 휴식. 컨디션·날씨가 좋으면 가까운 카페나 새연교 야경 선택"]
+ ]},
+ {date:"12월 28일 · 월요일",short:"12/28",title:"서귀포 자연 관광, 성산으로",desc:"주상절리와 폭포를 보고 성산 숙소로 이동",chips:["숙소 이동","자연경관","보말칼국수","갈치조림"],route:["hotel","daepo","cheonji","badang","keuneung","phoenix","cheong","phoenix"],events:[
+ ["08:00~09:00","호텔 조식","서귀포 호텔에서 아침식사"],
+ ["09:00~10:00","체크아웃 및 출발 준비","짐을 챙기고 체크아웃"],
+ ["10:00~10:20","대포 주상절리대 이동","서귀포 호텔에서 이동"],
+ ["10:20~11:05","대포 주상절리대","육각형 현무암 기둥과 해안 절경. 바람에 대비"],
+ ["11:05~11:35","천지연폭포 이동","주차 및 이동시간 포함"],
+ ["11:35~12:25","천지연폭포","숲길을 따라 폭포 관람"],
+ ["12:25~12:50","바당길 서귀포점 이동","점심식사 장소로 이동"],
+ ["12:50~13:50","점심 · 바당길 서귀포점","보말칼국수·톳보리밥. 월요일 영업·라스트오더 확인"],
+ ["13:50~14:15","큰엉해안경승지 이동","남원 방향 이동"],
+ ["14:15~15:15","큰엉해안경승지","해안 산책과 한반도 모양 포토존. 바람·보행 상태에 따라 조절"],
+ ["15:15~16:00","휘닉스 아일랜드 이동","성산 섭지코지 권역으로 이동"],
+ ["16:00~17:30","체크인 및 휴식","휘닉스 아일랜드 제주"],
+ ["17:30~18:00","제주로운청해원 이동","숙소에서 식당으로 이동"],
+ ["18:00~19:30","저녁 · 제주로운청해원","A세트 2인 예정. 갈치조림·옥돔구이·솥밥·간장게장 및 해물뚝배기 선택 여부 확인"],
+ ["19:30~","숙소 복귀","휴식. 날씨가 좋으면 숙소 주변 산책"]
+ ]},
+ {date:"12월 29일 · 화요일",short:"12/29",title:"성산일출봉, 집으로",desc:"여유있게 마무리하고 정오까지 렌터카 반납",chips:["일출","오션뷰카페","렌터카 반납","14:05 출발"],route:["phoenix","seongsan","phoenix","meomun","joy","airport"],events:[
+ ["07:00~08:00","성산일출봉 또는 광치기해변","날씨·탐방로·컨디션이 좋으면 일출 감상. 12/29 예상 일출 약 07:35~07:36. 무리하지 않아도 괜찮아요"],
+ ["08:00~09:00","숙소 복귀 및 아침","휘닉스 아일랜드로 돌아와 아침식사·휴식"],
+ ["09:00~10:00","짐 정리 및 체크아웃","짐과 소지품 확인"],
+ ["10:00~10:30","머문 베이커리카페 이동","구좌읍 방향으로 이동"],
+ ["10:30~11:10","머문 베이커리카페","커피와 베이커리 즐기기"],
+ ["11:10~12:00","조이렌트카 이동 및 반납","렌터카 반납 마감 12:00. 셔틀 탑승과 공항 이동까지 고려해 시간 엄수"],
+ ["12:00~14:05","제주공항 수속·점심","수하물 위탁, 보안검색, 점심식사 및 탑승 대기"],
+ ["14:05~15:15","제주 → 청주","진에어 LJ7486 · 제주 출발 14:05, 청주 도착 15:15"]
+ ]}
+];
+const $=s=>document.querySelector(s);let currentDay=0,currentPanel="home",map=null,markers=[];
+function setDay(i){currentDay=(i+4)%4;const d=days[currentDay];$("#posterDay").textContent="DAY 0"+(currentDay+1);$("#posterDate").textContent=d.date;$("#posterTitle").textContent=d.title;$("#posterDesc").textContent=d.desc;$("#posterChips").innerHTML=d.chips.map(x=>`<span class="poster-chip">${x}</span>`).join("");$("#dots").innerHTML=days.map((_,j)=>`<span class="dot ${j===currentDay?"active":""}"></span>`).join("");$("#todayLabel").textContent="미리보기 · DAY "+(currentDay+1);$("#todaySummary").innerHTML=`<h3 style="margin:0 0 5px">${d.title}</h3><p style="margin:0;color:var(--muted);font-size:13px">${d.events.slice(0,4).map(e=>e[0]+" "+e[1]).join("<br>")}</p><button class="poster-open" style="margin-top:12px" onclick="showPanel('schedule')">상세 일정 보기</button>`;renderDaySwitch();renderDay();}
+function renderDaySwitch(){$("#daySwitch").innerHTML=days.map((d,i)=>`<button class="${i===currentDay?"active":""}" onclick="setDay(${i})">${d.short}</button>`).join("");}
+function navButtons(id){const p=places[id];const enc=encodeURIComponent(p.name);const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);const tmap=ios?`tmap://route?rGoName=${enc}&rGoX=${p.lng}&rGoY=${p.lat}`:`tmap://route?goalname=${enc}&goalx=${p.lng}&goaly=${p.lat}`;const kakao=`kakaomap://route?ep=${p.lat},${p.lng}&by=car`;const naver=`nmap://route/car?dlat=${p.lat}&dlng=${p.lng}&dname=${enc}&appname=jeju-family-trip`;const naverSearch=`https://map.naver.com/p/search/${enc}`;return `<div class="place-actions"><a class="mini-btn primary" href="${tmap}">티맵 길찾기</a><a class="mini-btn" href="${kakao}" onclick="event.preventDefault();openKakaoRoute(${p.lat},${p.lng},'${enc}');">카카오맵</a><a class="mini-btn" href="${naver}">네이버 지도</a><a class="mini-btn" href="${naverSearch}" target="_blank" rel="noopener">장소 검색</a></div>`;}
+function openKakaoRoute(lat,lng,name){const fallback=`kakaomap://open?page=routeSearch`;if(!navigator.geolocation){window.location.href=fallback;return;}navigator.geolocation.getCurrentPosition(pos=>{const sp=`${pos.coords.latitude},${pos.coords.longitude}`;window.location.href=`kakaomap://route?sp=${sp}&ep=${lat},${lng}&by=car`;},()=>{window.location.href=fallback;},{enableHighAccuracy:true,timeout:8000,maximumAge:60000});}
+function renderDay(){const d=days[currentDay];$("#dayContent").innerHTML=`<div class="day-banner"><h2>${d.date}</h2><p>${d.title}</p></div><div class="timeline">${d.events.map((e,i)=>{const id=d.route.find(x=>places[x]?.name===e[1])||d.route.find(x=>e[1].includes(places[x]?.name));const extra=e[2]?`<div class="sub">${e[2]}</div>`:"";return `<article class="event"><time>${e[0]}</time><h3>${e[1]}</h3><p>${e[2]||""}</p>${id?navButtons(id):""}</article>`}).join("")}</div>${currentDay===1?'<div class="note">한라산은 당일 기상·적설·탐방 통제와 주차 상황이 우선입니다. 영실 입산 통제시각 12:00, 윗세오름 하산 통제시각 15:00을 확인하고 무리하지 마세요.</div>':""}${currentDay===3?'<div class="note">렌터카 반납 예약은 12:00까지입니다. 카페 체류시간을 줄여서라도 반납 시각을 지켜 주세요. 반납 후 공항 셔틀 이동시간도 필요합니다.</div>':""}`;}
+function showPanel(id){currentPanel=id;document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-panel]").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));if(id==="mapPanel")setTimeout(initMap,80);if(id==="schedule")renderDay();window.scrollTo({top:document.querySelector(".navtabs").offsetTop-4,behavior:"smooth"});}
+document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
+$("#prev").onclick=()=>setDay(currentDay-1);$("#next").onclick=()=>setDay(currentDay+1);$("#openDay").onclick=()=>showPanel("schedule");$("#poster").onclick=()=>showPanel("schedule");
+function getInitialDay(){const now=new Date();const start=new Date("2026-12-26T00:00:00+09:00"),end=new Date("2026-12-29T23:59:59+09:00");if(now<start)return 0;if(now>end)return 0;return Math.floor((new Date(now.toLocaleString("en-US",{timeZone:"Asia/Seoul"}))-new Date("2026-12-26T00:00:00"))/86400000);}
+function initMap(){if(!window.L){$("#map").innerHTML="지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.";return;}if(!map){map=L.map("map").setView([33.37,126.65],9);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; OpenStreetMap'}).addTo(map);}renderMap();}
+function renderMap(){if(!map)return;markers.forEach(m=>map.removeLayer(m));markers=[];const d=days[currentDay],pts=d.route.map(id=>places[id]);const latlngs=pts.map(p=>[p.lat,p.lng]);pts.forEach((p,i)=>{const marker=L.marker([p.lat,p.lng]).addTo(map).bindPopup(`<b>${i+1}. ${p.name}</b><br>${p.addr}`);markers.push(marker);});if(latlngs.length){const line=L.polyline(latlngs,{color:"#587568",weight:4,opacity:.8,dashArray:"7 7"}).addTo(map);markers.push(line);map.fitBounds(line.getBounds().pad(.15));}$("#mapDays").innerHTML=days.map((x,i)=>`<button class="${i===currentDay?"active":""}" onclick="setDay(${i});renderMap()">${x.short}</button>`).join("");$("#mapList").innerHTML=d.route.map((id,i)=>{const p=places[id];return `<div class="map-place"><div class="num">${i+1}</div><div><b>${p.name}</b><small>${p.addr}</small></div><button onclick="window.location.href='${/iPhone|iPad|iPod/i.test(navigator.userAgent)?`tmap://route?rGoName=${encodeURIComponent(p.name)}&rGoX=${p.lng}&rGoY=${p.lat}`:`tmap://route?goalname=${encodeURIComponent(p.name)}&goalx=${p.lng}&goaly=${p.lat}`}';">길찾기</button></div>`}).join("");}
+setDay(getInitialDay());
+</script>
+</body>
+</html>
