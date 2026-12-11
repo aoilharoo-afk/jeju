@@ -295,7 +295,7 @@ const days=[
  ["14:00~15:00","점심 · 소담명가찰솥밥","솥밥 정식. 산행 중 행동식은 따로 먹고 하산 후 식사"],
  ["15:00~15:30","호텔 복귀","점심식당에서 서귀포 호텔로 이동"],
  ["15:30~18:00","휴식","샤워·옷 갈아입기·충분한 휴식"],
- ["18:00~19:00","저녁식사 · 한라정 또는 중문그떄그집","호텔 내 한라정 또는 중문그때그집 중 컨디션에 따라 선택(지도는 중문그때그집)"],
+ ["18:00~19:00","저녁식사 · 한라정 또는 중문그때그집","호텔 내 한라정 또는 중문그때그집 중 컨디션에 따라 선택(지도는 중문그때그집)"],
  ["19:00~","자유시간","피곤하면 휴식. 컨디션·날씨가 좋으면 가까운 카페나 새연교 야경 선택"]
  ]},
  {date:"12월 28일 · 월요일",short:"12/28",title:"서귀포 자연 관광, 성산으로",desc:"주상절리와 폭포를 보고 성산 숙소로 이동",chips:["숙소 이동","자연경관","보말칼국수","갈치조림"],route:["hotel","daepo","cheonji","badang","keuneung","phoenix","cheong","phoenix"],events:[
@@ -384,7 +384,7 @@ function openNaverPlace(encName){
   },1200);
 }
 
-function renderDay(){const d=days[currentDay];$("#dayContent").innerHTML=`<div class="day-banner"><h2>${d.date}</h2><p>${d.title}</p></div><div class="timeline">${d.events.map((e,i)=>{const id=d.route.find(x=>places[x]?.name===e[1])||d.route.find(x=>e[1].includes(places[x]?.name))||d.route.find(x=>(e[2]||"").includes(places[x]?.name));return `<article class="event"><time>${e[0]}</time><h3>${e[1]}</h3><p>${e[2]||""}</p>${id?navButtons(id):""}</article>`}).join("")}</div>${currentDay===1?'<div class="note">한라산은 당일 기상·적설·탐방 통제와 주차 상황이 우선입니다. 영실 입산 통제시각 12:00, 윗세오름 하산 통제시각 15:00을 확인하고 무리하지 마세요.</div>':""}${currentDay===3?'<div class="note">렌터카 반납 예약은 12:00까지입니다. 카페 체류시간을 줄여서라도 반납 시각을 지켜 주세요. 반납 후 공항 셔틀 이동시간도 필요합니다.</div>':""}`;}
+function renderDay(){const d=days[currentDay];$("#dayContent").innerHTML=`<div class="day-banner"><h2>${d.date}</h2><p>${d.title}</p></div><div class="timeline">${d.events.map((e,i)=>{const prevMove=i>0&&d.events[i-1][1].includes("이동");const id=prevMove?null:(d.route.find(x=>places[x]?.name===e[1])||d.route.find(x=>e[1].includes(places[x]?.name))||d.route.find(x=>(e[2]||"").includes(places[x]?.name)));return `<article class="event"><time>${e[0]}</time><h3>${e[1]}</h3><p>${e[2]||""}</p>${id?navButtons(id):""}</article>`}).join("")}</div>${currentDay===1?'<div class="note">한라산은 당일 기상·적설·탐방 통제와 주차 상황이 우선입니다. 영실 입산 통제시각 12:00, 윗세오름 하산 통제시각 15:00을 확인하고 무리하지 마세요.</div>':""}${currentDay===3?'<div class="note">렌터카 반납 예약은 12:00까지입니다. 카페 체류시간을 줄여서라도 반납 시각을 지켜 주세요. 반납 후 공항 셔틀 이동시간도 필요합니다.</div>':""}`;}
 function showPanel(id,skipScroll){currentPanel=id;document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-panel]").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));if(id==="mapPanel")renderMap();if(id==="schedule")renderDay();if(!skipScroll)window.scrollTo({top:document.querySelector(".navtabs").offsetTop-4,behavior:"smooth"});}
 
 /* 상단 가는편/오는편 클릭 시 추가 안내 탭 이동 및 해당 항목 하이라이트 */
