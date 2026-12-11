@@ -195,7 +195,7 @@
  <div class="guide-section">
   <h3>🚙 렌터카</h3>
   <div class="guide-card">
-   <h4>조이렌트카 · 지프 랭글러</h4><div class="big-time">12/26(토) 12:00 → 12/29(화) 12:00</div>
+   <h4>조이렌트카</h4><div class="big-time">12/26(토) 12:00 → 12/29(화) 12:00</div>
    <div class="kv"><span>대여 시간</span><b>총 72시간</b></div><div class="kv"><span>차량</span><b>지프 랭글러</b></div>
    <div class="kv"><span>예약 조건</span><b>고급면책</b></div>
    <p style="font-size:12px;color:var(--muted);margin:10px 0 0">렌터카 업체 셔틀 통해 이동 및 인수 예정. 반납 후에도 공항 이동 셔틀 시간을 고려해 주세요.</p>
@@ -223,12 +223,11 @@
    <div class="kv"><span>주의</span><b>출발 전 한라산국립공원 기상·적설·탐방 통제 확인</b></div>
   </div>
   <div class="guide-card">
-   <h4>여행 전 확인 체크리스트</h4>
+   <h4>체크리스트</h4>
    <label class="kv"><span><input type="checkbox"> 항공</span><b>모바일 탑승권 카카오톡 수신 확인</b></label>
-   <label class="kv"><span><input type="checkbox"> 렌터카</span><b>주유옵션 확인</b></label>
-   <label class="kv"><span><input type="checkbox"> 숙소</span><b>휘닉스 아일랜드 객실·조식 정보 확인</b></label>
+   <label class="kv"><span><input type="checkbox"> 렌터카</span><b>주유 옵션(예-full-to-full) 확인</b></label>
+   <label class="kv"><span><input type="checkbox"> 숙소</span><b>조식 사전 신청</b></label>
    <label class="kv"><span><input type="checkbox"> 한라산</span><b>전날 통제·날씨·도로 상황 확인</b></label>
-   <label class="kv"><span><input type="checkbox"> 식사</span><b>식당 영업일·라스트오더·메뉴 재확인</b></label>
   </div>
  </div>
 </section>
@@ -385,7 +384,7 @@ function openNaverPlace(encName){
   },1200);
 }
 
-function renderDay(){const d=days[currentDay];$("#dayContent").innerHTML=`<div class="day-banner"><h2>${d.date}</h2><p>${d.title}</p></div><div class="timeline">${d.events.map((e,i)=>{const id=d.route.find(x=>places[x]?.name===e[1])||d.route.find(x=>e[1].includes(places[x]?.name));return `<article class="event"><time>${e[0]}</time><h3>${e[1]}</h3><p>${e[2]||""}</p>${id?navButtons(id):""}</article>`}).join("")}</div>${currentDay===1?'<div class="note">한라산은 당일 기상·적설·탐방 통제와 주차 상황이 우선입니다. 영실 입산 통제시각 12:00, 윗세오름 하산 통제시각 15:00을 확인하고 무리하지 마세요.</div>':""}${currentDay===3?'<div class="note">렌터카 반납 예약은 12:00까지입니다. 카페 체류시간을 줄여서라도 반납 시각을 지켜 주세요. 반납 후 공항 셔틀 이동시간도 필요합니다.</div>':""}`;}
+function renderDay(){const d=days[currentDay];$("#dayContent").innerHTML=`<div class="day-banner"><h2>${d.date}</h2><p>${d.title}</p></div><div class="timeline">${d.events.map((e,i)=>{const id=d.route.find(x=>places[x]?.name===e[1])||d.route.find(x=>e[1].includes(places[x]?.name))||d.route.find(x=>(e[2]||"").includes(places[x]?.name));return `<article class="event"><time>${e[0]}</time><h3>${e[1]}</h3><p>${e[2]||""}</p>${id?navButtons(id):""}</article>`}).join("")}</div>${currentDay===1?'<div class="note">한라산은 당일 기상·적설·탐방 통제와 주차 상황이 우선입니다. 영실 입산 통제시각 12:00, 윗세오름 하산 통제시각 15:00을 확인하고 무리하지 마세요.</div>':""}${currentDay===3?'<div class="note">렌터카 반납 예약은 12:00까지입니다. 카페 체류시간을 줄여서라도 반납 시각을 지켜 주세요. 반납 후 공항 셔틀 이동시간도 필요합니다.</div>':""}`;}
 function showPanel(id,skipScroll){currentPanel=id;document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-panel]").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));if(id==="mapPanel")renderMap();if(id==="schedule")renderDay();if(!skipScroll)window.scrollTo({top:document.querySelector(".navtabs").offsetTop-4,behavior:"smooth"});}
 
 /* 상단 가는편/오는편 클릭 시 추가 안내 탭 이동 및 해당 항목 하이라이트 */
