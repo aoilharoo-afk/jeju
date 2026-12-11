@@ -140,7 +140,7 @@
   <div class="info-card">
    <div class="ico">🚙</div>
    <h3>렌터카 이용</h3>
-   <p><strong>조이렌트카</strong><br>셔틀: 5번 게이트 건너편 8구역 11번<br>반납 12/29 12:00</p>
+   <p><strong>조이렌트카</strong><br>셔틀: GATE5 - 8구역 11번<br>반납 12/29 12:00</p>
   </div>
   <div class="info-card">
    <div class="ico">🏨</div>
@@ -150,7 +150,7 @@
   <div class="info-card">
    <div class="ico">🥾</div>
    <h3>한라산 영실</h3>
-   <p><strong>내비: 영실통제소</strong><br>입산 12:00 · 하산 시작 15:00<br>아이젠 · 방한용품</p>
+   <p><strong>내비: 영실통제소</strong><br>입산 12:00 · 하산 시작 15:00<br>아이젠 · 방한용품 · 간식</p>
   </div>
   <div class="info-card">
    <div class="ico">✈️</div>
@@ -158,7 +158,7 @@
    <p><strong>출발 12/26 10:40</strong><br><strong>귀국 12/29 14:05</strong><br>기내 12kg · 위탁 15kg</p>
   </div>
  </div>
- <div class="note">12월 29일은 렌터카 반납이 정오(12:00)까지예요. 카페에서 너무 늦게 출발하지 않도록 여유 있게 움직여 주세요.</div>
+ <div class="note">12월 29일 렌터카 반납은 정오(12:00)까지에요.<br>여유 있게 움직이고 점심은 공항에서!</div>
  <div class="section-head"><h2>오늘의 일정</h2><p id="todayLabel">여행 전 미리보기 · DAY 1</p></div>
  <div id="todaySummary" class="guide-card"></div>
 </section>
@@ -171,7 +171,7 @@
  <div class="section-head"><h2>날짜별 이동 지도</h2><p>날짜별 방문 순서와 동선 확인</p></div>
  <div class="map-tools" id="mapDays"></div>
  <div id="map"></div>
- <div class="note">장소 간 위치와 방문 순서를 보여주는 참고용 동선 그림입니다. 실제 도로와 이동시간은 다를 수 있습니다.</div>
+ <div class="note">장소 간 위치와 방문 순서를 보여주는 참고용 동선 그림입니다.<br>실제 도로와 이동시간은 다를 수 있습니다.</div>
  <div class="map-list" id="mapList"></div>
 </section>
 <section class="panel" id="guide">
@@ -187,8 +187,8 @@
    <div class="kv"><span>항공사 / 편명</span><b>진에어 LJ7486</b></div><div class="kv"><span>좌석</span><b>엄마 33E · 아빠 33F</b></div>
   </div>
   <div class="guide-card"><h4>탑승 및 수하물</h4>
-   <div class="kv"><span>무료 수하물</span><b>기내 12kg + 위탁 15kg (1인 기준, 왕복 동일)</b></div>
-   <div class="kv"><span>탑승권</span><b>자동 체크인 후 모바일 탑승권을 카카오톡으로 전달 예정</b></div>
+   <div class="kv"><span>무료 수하물</span><b>기내 12kg + 위탁 15kg<br>(1인 기준, 왕복 동일)</b></div>
+   <div class="kv"><span>탑승권</span><b>모바일 탑승권은 희진이가 카톡으로 전달 예정</b></div>
    <div class="kv"><span>공항 도착</span><b>출발 약 2시간 전을 목표로 여유 있게 도착</b></div>
   </div>
  </div>
@@ -260,7 +260,7 @@ const places={
  camellia:{name:"카멜리아힐",lat:33.290140,lng:126.368365,addr:"제주특별자치도 서귀포시 안덕면 병악로 166"},
  osulloc:{name:"오설록 티뮤지엄",lat:33.306084,lng:126.289393,addr:"제주특별자치도 서귀포시 안덕면 신화역사로 15"},
  don:{name:"돈방석수산",lat:33.217641,lng:126.249808,addr:"제주특별자치도 서귀포시 대정읍"},
- hotel:{name:"국군복지단 서귀포 호텔",lat:33.273287,lng:126.394547,addr:"제주특별자치도 서귀포시 상예로 319"},
+ hotel:{name:"서귀포 호텔",lat:33.273287,lng:126.394547,addr:"제주특별자치도 서귀포시 상예로 319"},
  yeongsil:{name:"영실통제소",lat:33.348612,lng:126.496453,addr:"제주특별자치도 서귀포시 하원동 산1-1"},
  sodam:{name:"소담명가찰솥밥",lat:33.252468,lng:126.442718,addr:"제주특별자치도 서귀포시"},
  geuttae:{name:"중문그때그집",lat:33.264276,lng:126.390091,addr:"제주특별자치도 서귀포시"},
@@ -286,7 +286,7 @@ const days=[
  ["19:00~20:00","저녁 · 돈방석수산","방어회. 2인 최소 주문량·매운탕 포함 여부·익힌 메뉴 사전 문의"],
  ["20:00~","서귀포 호텔","숙소 이동 및 체크인"]
  ]},
- {date:"12월 27일 · 일요일",short:"12/27",title:"한라산 영실 코스",desc:"아침 식사 후 윗세오름까지 여유로운 산행",chips:["영실 코스","솥밥","흑돼지","새연교 야경"],route:["hotel","yeongsil","sodam","hotel"],events:[
+ {date:"12월 27일 · 일요일",short:"12/27",title:"한라산 영실 코스",desc:"한라산 등산 후 단백질 보충",chips:["영실 코스","솥밥","흑돼지","새연교 야경"],route:["hotel","yeongsil","sodam","hotel","geuttae"],events:[
  ["07:00~07:30","기상 및 출발 준비","방한복·아이젠·행동식·따뜻한 물 확인"],
  ["07:30~08:00","호텔 조식","서귀포 호텔 1층 한라정"],
  ["08:00~08:40","영실통제소 이동","도로·주차 상황에 따라 변동. 상부 주차장 진입 여부는 현장 안내 우선"],
@@ -296,7 +296,7 @@ const days=[
  ["14:00~15:00","점심 · 소담명가찰솥밥","솥밥 정식. 산행 중 행동식은 따로 먹고 하산 후 식사"],
  ["15:00~15:30","호텔 복귀","점심식당에서 서귀포 호텔로 이동"],
  ["15:30~18:00","휴식","샤워·옷 갈아입기·충분한 휴식"],
- ["18:00~19:00","저녁식사","호텔 내 한라정 또는 중문그때그집 중 컨디션에 따라 선택"],
+ ["18:00~19:00","저녁식사 · 한라정 또는 중문그떄그집","호텔 내 한라정 또는 중문그때그집 중 컨디션에 따라 선택(지도는 중문그때그집)"],
  ["19:00~","자유시간","피곤하면 휴식. 컨디션·날씨가 좋으면 가까운 카페나 새연교 야경 선택"]
  ]},
  {date:"12월 28일 · 월요일",short:"12/28",title:"서귀포 자연 관광, 성산으로",desc:"주상절리와 폭포를 보고 성산 숙소로 이동",chips:["숙소 이동","자연경관","보말칼국수","갈치조림"],route:["hotel","daepo","cheonji","badang","keuneung","phoenix","cheong","phoenix"],events:[
